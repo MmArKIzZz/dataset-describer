@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Формирование метаданных открытых данных</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Формирование метаданных наборов открытых данных</h1>
+    <span class="badge" id="llm-badge">проверка…</span>
+  </header>
+
+  <main>
+    <!-- 1. Upload -->
+    <section class="card">
+      <h2>1. Загрузка набора данных</h2>
+      <p class="hint">
+        Поддерживаются форматы CSV, JSON, XLSX, XML. Все вычисления выполняются
+        локально на вашем компьютере: файл не передаётся во внешние сервисы.
+      </p>
+      <div class="upload" id="drop">
+        <input type="file" id="file" accept=".csv,.json,.xlsx,.xls,.xml" hidden />
+        <button class="btn" id="pick">Выбрать файл</button>
+        <span id="fname" class="fname">файл не выбран</span>
+      </div>
+      <div class="row">
+        <label>Число ключевых слов
+          <input type="number" id="n-keywords" value="20" min="1" max="40" />
+        </label>
+        <label>Модель
+          <select id="model-select"><option value="">авто</option></select>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="use-llm" checked />
+          Использовать локальную нейросеть (если доступна)
+        </label>
+        <button class="btn primary" id="run" disabled>Сформировать описание</button>
+      </div>
+
+      <details class="install" id="install-block">
+        <summary>Модель не найдена? Установить локальную нейросеть</summary>
+        <p class="hint">
+          Для связных описаний нужна модель в <b>Ollama</b>
+          (<a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>).
+          Установите Ollama, затем скачайте модель прямо отсюда.
+        </p>
+        <div class="row">
+          <label>Модель для установки
+            <select id="pull-select"></select>
+          </label>
+          <button class="btn" id="pull-btn">Установить</button>
+        </div>
+        <pre class="pull-log" id="pull-log"></pre>
+      </details>
+
+      <div class="status" id="status"></div>
+    </section>
+
+    <!-- 2. Result -->
+    <section class="card hidden" id="result">
+      <h2>2. Результат</h2>
+      <div class="meta-grid" id="meta"></div>
+
+      <div class="summary">
+        <h3>Краткое описание</h3>
+        <p id="s-short"></p>
+        <h3>Полное описание</h3>
+        <p id="s-full"></p>
+      </div>
+
+      <h3>Ключевые слова</h3>
+      <div class="keywords" id="keywords"></div>
+
+      <details class="schema">
+        <summary>Схема столбцов</summary>
+        <div id="cols"></div>
+      </details>
+
+      <!-- Exports -->
+      <h3>Экспорт метаданных</h3>
+      <div class="exports">
+        <div class="export-group">
+          <div class="group-title">Российский стандарт (Метод. рекомендации v4.0)</div>
+          <div class="req-form">
+            <label>ИНН организации<input id="req-inn" placeholder="7702155262" /></label>
+            <label>Короткое имя (лат., для ID)<input id="req-short" placeholder="library" /></label>
+            <label>Владелец набора<input id="req-creator" placeholder="Департамент культуры города Москвы" /></label>
+            <label>Ответственное лицо (ФИО)<input id="req-name" placeholder="Иванов Иван Иванович" /></label>
+            <label>Телефон<input id="req-phone" placeholder="(495) 000-00-00" /></label>
+            <label>E-mail<input id="req-mbox" placeholder="ivanov@example.com" /></label>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="dl-passport-csv">Паспорт (meta.csv)</button>
+            <button class="btn" id="dl-passport-json">Паспорт (meta.json)</button>
+            <button class="btn" id="dl-structure-csv">Структура (structure.csv)</button>
+            <button class="btn" id="dl-structure-json">Структура (JSON Schema)</button>
+          </div>
+        </div>
+        <div class="export-group">
+          <div class="group-title">Международный стандарт и документация</div>
+          <div class="btn-row">
+            <button class="btn" id="dl-schemaorg">Schema.org (JSON-LD)</button>
+            <button class="btn" id="dl-readme">README.md</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
